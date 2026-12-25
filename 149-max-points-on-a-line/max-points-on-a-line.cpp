@@ -5,18 +5,17 @@ public:
         if(n==1) return 1;
         int ans=0;
         for(int i=0;i<n;i++){
-            for(int j=i+1;j<n;j++){
-                int cnt=2;
-                int dy=points[j][1]-points[i][1];
-                int dx=points[j][0]-points[i][0];
-                for(int k=0;k<n;k++){
-                    if(k!=i && k!=j){
-                        int dy_=points[k][1]-points[i][1];
-                        int dx_=points[k][0]-points[i][0];
-                        if(dy_ * dx == dx_ * dy) cnt++;
-                    }
+            unordered_map<double,int>mpp;
+            for(int j=0;j<n;j++){
+                if(i!=j){
+                    int dy=points[j][1]-points[i][1];
+                    int dx=points[j][0]-points[i][0];
+                    double theta=atan2(dy,dx);
+                    mpp[theta]++;
                 }
-                ans=max(ans,cnt);
+            }
+            for(auto &it:mpp){
+                ans=max(ans,it.second+1);
             }
         }
         return ans;
